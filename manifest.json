@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Scroll Facebook Reels",
+  "version": "2.1",
+  "author": "Bruno Ccencho",
+  "description": "Desplaza automáticamente los Reels de Facebook al finalizar, incluso con el navegador minimizado.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/*"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
